@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "π(1)=0，π(2)=1。后一个值显示当输入本身为素数时，该端点必须计入。",
+      "clause": "prime-counting",
+      "conclusion": "等式 π(x+y)−π(x)=#{p 为素数且 x<p≤x+y} 给出原刊比较的区间计数含义。",
+      "definitions": "Mathlib 的 Nat.primeCounting 计入输入端点，与题面的 at most 和不超过一致。它计数的是素数本身。",
+      "dependencies": "素数计数的端点约定由固定证据记录的 Mathlib 定义给出。区间差公式只用两段素数集合的包含关系。",
+      "hypotheses": "在 Good 的有效测试中，0<y<x 给出正的 x 与 y。三个素数计数因此都落在题面给定的定义域。",
+      "nonvacuity": "当 x=2、y=1 时，输入 1、2、3 对应的计数分别是 0、1、2，所得比较确实失败。",
+      "quantifiers": "计数函数应用于每个允许数对产生的三个自然数 x、y、x+y。同一个定义适用于三处。",
+      "scope_and_credit": "原刊第 81 页用同一个 π 表示式（15）的素数计数，固定英中文稿把计数包含的端点直接写出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=1 没有可取的 y，故 Good(1) 成立。对 x=4，y=2、3 都取等号，y=1 却给出 3>2。",
+      "clause": "good-range",
+      "conclusion": "x 可以计入分子当且仅当从 1 到 x−1 的每个 y 均通过原式，对单个 x 的通过次数无需另外求比值。",
+      "definitions": "对正整数 x，Good(x) 等价于允许的违例集合为空。有限区间计数只收正的 x，因此内部谓词可统一写在 ℕ 上。",
+      "dependencies": "自然数离散次序给出 0<y 与 1≤y 的等价。若把 π 延拓为对所有非正输入取零，y≤0 由 π(x+y)≤π(x) 且 π(y)=0 自动满足原式。",
+      "hypotheses": "0<y 在自然数上等价于 1≤y，且 y<x 保留严格上界。每个 x≥2 都必须考虑 y=1。",
+      "nonvacuity": "x=3 的两个允许值 y=1、2 都通过，x=4 则失败，所以全称检查会在正整数上产生不同的分类。",
+      "quantifiers": "先固定 x，再对每个自然数 y 用前提 0<y 与 y<x 筛选。单个满足前提的坏 y 便能推翻这个 x 的 Good。",
+      "scope_and_credit": "原刊写作 for all integers y < x，固定稿显式写出该素数计数语境的正整数范围。逐点保留 y=1，才能恢复原定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=3、y=2 给出 π(5)=3=π(3)+π(2)。这一允许取等的输入能区分原稿的 ≤ 与严格小于。",
+      "clause": "prime-counting-inequality",
+      "conclusion": "正向比较允许等号。单项失败恰等价于 π(x+y)>π(x)+π(y)，因为自然数顺序是线性的。",
+      "definitions": "Lean 中加法和序关系作用于自然数素数计数。把左侧减去 π(x) 时应在整数中读作区间素数个数。",
+      "dependencies": "扫描页确认符号为非严格的 ≤。区间改写只用加减和 π 的单调性，左右两侧与 Lean 的自然数比较一致。",
+      "hypotheses": "比较式只在 0<y<x 时承担判定作用。对任意此类数对，x<x+y 保证区间差确实是新增素数计数。",
+      "nonvacuity": "x=2、y=1 给出 2>1，而 x=3、y=1 给出 2≤2。两个合法输入分别展示失败和成立。",
+      "quantifiers": "原刊在一个 x 的全称条件下使用同一不等式。每次代入 y 都比较当次的 x+y 与两项计数之和。",
+      "scope_and_credit": "这里沿用 Erdős 与 Richards 定义 good 时的式（15）。本条比较对应的右侧是 π(x)+π(y)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=1 时区间只含通过空全称的 1，得到 G(1)=1。X=2 时纳入截止点 2 并因 y=1 筛去它。",
+      "clause": "good-count",
+      "conclusion": "对正整数 X，goodCount X=G(X)，并且 0≤G(X)≤X。互补的坏起点数正好为 X−G(X)。",
+      "definitions": "Finset.Icc 1 X 表示闭整数区间，filter 保留 Good 成员，card 把保留的集合变成自然数计数。",
+      "dependencies": "计数只用有限区间、经典可判定的谓词筛选和基数。每个输入的 Good 真值由前两条数学条件决定。",
+      "hypotheses": "当 X≥1 时，候选集合有 X 个元素。Classical.propDecidable 让筛选按命题真值定义，无需加入数论假设。",
+      "nonvacuity": "已知 1 会被保留，故 X≥1 时 G(X)≥1。取 X=3，保留 1 和 3 得到 G(3)=2。",
+      "quantifiers": "对每个截点 X，先枚举 1≤x≤X，再按各 x 的完整 Good 谓词筛选。一个 x 在集合中只出现一次。",
+      "scope_and_credit": "有限计数 G(X) 把第 81 页所说的好整数密度写成对起点 x 的自然密度。保留一个成员只增加一单位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X=0 是 ℕ 中的一个初始输入，收敛条件可令所有阈值至少为 1。X=2 的实数比值是 1/2。",
+      "clause": "real-quotient",
+      "conclusion": "沿自然数 atTop 的实数比值与沿正整数趋于无穷的文本定义有相同的收敛条件。",
+      "definitions": "分子 goodCount X 与分母 X 分别转入 ℝ 后相除，所以比值保留分数部分。",
+      "dependencies": "实数强制转换后使用实数除法，atTop 的自然数尾集基允许将阈值抬到 1，移除初始截点的影响。",
+      "hypotheses": "X≥1 时实数分母非零，且有限计数满足 0≤G(X)≤X，于是密度比值属于实区间 [0,1]。",
+      "nonvacuity": "对每个阈值 N 都有 X=max(1,N) 以及所有更大的正整数，故取尾部确有无限多个截点可检验。",
+      "quantifiers": "X 在 ℕ 上沿 atTop 取值，集合 X≥1 是尾集。去掉有限前缀 X=0 后，全部截点均为正整数。",
+      "scope_and_credit": "原刊所说的密度用正整数初段的比例表达。固定双语假设明确了截点的取值范围和比值的实数类型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "y=1 使 x+1 为素数的 x≥2 都失败。这些 x 虽有无穷多个，但其计数至多 π(X+1)=o(X)，所以仅凭该族不能推出密度一的否定。",
+      "clause": "density-one",
+      "conclusion": "证明方向建立 wishpool_target_prop。否证方向建立它的否定，等价于存在固定 ε>0，使每个阈值 N 之后都有一个正整数截点 X≥N 满足 B(X)≥εX。",
+      "definitions": "趋向 nhds (1 : ℝ) 表示实数比值趋于一。以 B(X)=X−G(X) 记坏起点数，则 B(X)/X=1−G(X)/X。",
+      "dependencies": "极限与否定的等价使用自然数尾集和实数 ε 邻域。把偏差改写为坏起点比例只用有限集合互补关系。",
+      "hypotheses": "由有限区间基数得 G(X)/X≤1，故与 1 的绝对距离等于坏起点比例。闭合命题未加入正下密度作为前提。",
+      "nonvacuity": "举例而言，若恰有每个偶数被纳入，正下密度便为 1/2，距离 1 固定。这表明原刊的正下密度结果与目标之间有实质差距。",
+      "quantifiers": "正向为任给 ε>0，存在阈值 N，使每个 X≥max(1,N) 都满足 1−G(X)/X<ε。经典否定为某个 ε>0 对每个阈值都有至少一个比值偏离达 ε 的截点。",
+      "scope_and_credit": "Erdős 与 Richards 共同提出密度为一的猜想。原刊下一句报告正下密度，即存在固定 c>0，使充分大的 X 满足 G(X)≥cX。题面将这一部分结果作为背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33f9aeac3d27b91f1d4a0a6b00188080c4ba263d36f786794f6f4a2f005acb09",
+  "repository": "lean4human/L4H-20261216-024910-DCB3-GoodIntegersHaveDensityOne",
+  "reviewer_operation": "site-review-1p1Nl_beAlOM5hzDSl0d_i-Hs2JcKYQvgeWGOhll0IM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 第 8 页印刷第 81 页在式（17）之后依次提出共同猜想、定义 good、陈述密度为 1 并报告只证明了正下密度。固定英中文稿明确 1≤y<x，对应文本的正整数读法。逐点展开 Good、对照含端点的 π，再展开闭区间筛选计数，得到对每个正 X 的同一个 G(X)。自然数尾部的实数极限对应密度断言，证明和经典否证分别对应原命题和其否定。任一 x 的违例只给出一个坏起点，甚至密度为零的坏数对集合也可以投影到几乎所有起点，例如抽象集合取每个 x≥3 配 y=2。正下密度在题面中如实列为部分结果。原刊相邻的逐对及坏长度问题有各自的范围。",
+  "source_digest": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\pi(n)$ be the number of primes at most $n$.",
+      "id": "prime-counting",
+      "lean_fragment": "Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若对每个满足 $1\\leq y<x$ 的正整数 $y$，都有\n$$\\pi(x+y)\\leq \\pi(x)+\\pi(y),$$\n则称正整数 $x$ 为**好整数**。",
+      "id": "good-range",
+      "lean_fragment": "let Good : ℕ → Prop := fun x =>\n    ∀ y : ℕ, 0 < y → y < x →\n      Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\pi(x+y)\\leq \\pi(x)+\\pi(y).$$",
+      "id": "prime-counting-inequality",
+      "lean_fragment": "Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G(X)$ be the number of good integers in $\\{1,\\ldots,X\\}$.",
+      "id": "good-count",
+      "lean_fragment": "let goodCount : ℕ → ℕ := fun X =>\n    (@Finset.filter ℕ Good (fun x => Classical.propDecidable (Good x))\n      (Finset.Icc 1 X)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The limit is taken through positive integer values of X, and the density quotient is real-valued.",
+      "id": "real-quotient",
+      "lean_fragment": "(fun X : ℕ => (goodCount X : ℝ) / (X : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős and Richards established that the good integers have positive lower natural density. Do they have natural density one? Prove or disprove\n$$\\lim_{X\\to\\infty}\\frac{G(X)}{X}=1.$$",
+      "id": "density-one",
+      "lean_fragment": "Filter.Tendsto (fun X : ℕ => (goodCount X : ℝ) / (X : ℝ)) Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts the starting integers that pass every required prime-count comparison and asks whether their proportion in the initial segment converges to one. The problem can be settled by a proof of this limit or a proof of its negation.",
+      "credit": "Paul Erdős and Ian Richards proposed the density conjecture. In section six on printed page eighty-one of his 1985 paper, Erdős identifies it as joint work and reports their proof of positive lower natural density.",
+      "motivation": "A short interval after a given integer can contain more primes than the initial interval of the same length. Erdős and Richards ask how frequent starting integers are for which every shorter positive length stays within that bound.",
+      "statement": "Let $\\pi(n)$ be the number of primes at most $n$. A positive integer $x$ is **good** if, for every positive integer $y<x$,\n$$\\pi(x+y)\\leq \\pi(x)+\\pi(y).$$\nLet $G(X)$ be the number of good integers in $\\{1,\\ldots,X\\}$. Erdős and Richards established that the good integers have positive lower natural density. Do they have natural density one? Prove or disprove\n$$\\lim_{X\\to\\infty}\\frac{G(X)}{X}=1.$$",
+      "title": "Erdős and Richards on the Density of Good Integers"
+    },
+    "zh": {
+      "contribution": "形式化按起点逐个核对所有允许长度，将通过全部核对的起点计入每个整数初段的分子，再询问这一比例是否趋于一。证明极限成立或证明其否定均可解决本题。",
+      "credit": "埃尔德什在一九八五年论文第六节印刷第八十一页将这一密度猜想归于他和伊恩·理查兹，并报告两人已证明好整数具有正的下自然密度。",
+      "motivation": "给定一个整数作为起点，它后面某段短区间中的素数可能多于同长度初段中的素数。题目问的是，从一到比起点小一的每种长度都满足该界的起点有多常见。",
+      "statement": "设 $\\pi(n)$ 表示不超过 $n$ 的素数个数。若对每个满足 $1\\leq y<x$ 的正整数 $y$，都有\n$$\\pi(x+y)\\leq \\pi(x)+\\pi(y),$$\n则称正整数 $x$ 为**好整数**。令 $G(X)$ 为 $\\{1,\\ldots,X\\}$ 中好整数的个数。埃尔德什与理查兹已证明好整数的下自然密度为正。好整数的自然密度是否为一？请证明或否证\n$$\\lim_{X\\to\\infty}\\frac{G(X)}{X}=1.$$",
+      "title": "埃尔德什与理查兹的好整数密度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-024910-DCB3-GoodIntegersHaveDensityOne",
+  "review_scope": {
+    "boundary_cases": "x=1 自动通过。x=4 仅在 y=1 失败。y=x 始终排除，且 X 本身作为候选起点纳入计数区间。",
+    "correspondence": {
+      "conclusion": "目标是 G(X)/X→1。其否定等价于存在 ε>0，使任意阈值之后都有某个截点，其坏起点比例至少为 ε。",
+      "correspondence": "逐个 x 展开 Good 得到原式的全部测试，再展开 Icc、filter 和 card 得 G(X)。比较正整数尾部的实数商，得到原刊密度断言的两个方向。",
+      "definitions": "Good 固定一个起点后检查所有更小正整数 y。goodCount 对从 1 到 X 的闭初段筛选 Good 并求基数，π 则计入素数上端点。",
+      "hypotheses": "测试使用正整数 x、y，且 1≤y<x。极限的正整数截点由 ℕ 上 atTop 的正整数尾部体现，除法在 ℝ 中进行。",
+      "reviewer": "site-review-1p1Nl_beAlOM5hzDSl0d_i-Hs2JcKYQvgeWGOhll0IM",
+      "scope": "本次范围为第 81 页的 Erdős–Richards 密度命题和同期部分结果的表述。坏数对占比、双参数共同门槛及坏 y 的个数或最大值各有自己的量词。",
+      "source_statement": "1985 年 §6 印刷第 81 页（PDF 第 8 页）式（17）后的段落给出 good 的逐点定义，随后陈述密度为一并报告已证明的正下密度。扫描页中的公式为 π(x+y)≤π(x)+π(y)。"
+    },
+    "dependencies": "对应关系用含端点的 Mathlib 素数计数、有限集合筛选基数和自然数的实数值极限。固定原刊给出作者和正下密度背景，Lean 类型承载猜想本身。",
+    "domains": "在 ℕ 中，0<y 恰为 1≤y，x 的正性来自 Finset.Icc 1 X。X=0 仅属于可去掉的有限前缀。分子和分母均先转入 ℝ。",
+    "nonvacuity": "以 x=3 与 x=4 对照可见 Good 的真值因输入而异。以偶数的自然密度 1/2 为例可见正下密度与自然密度为一有严格差距。",
+    "preparer": "site-publication-9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
+    "reviewer": "site-review-1p1Nl_beAlOM5hzDSl0d_i-Hs2JcKYQvgeWGOhll0IM",
+    "source_sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
+    "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ian Richards"
+    ],
+    "locator": "Erdős 1985, section 6, printed page 81 (PDF page 8), the good-integer paragraph after equation (17).",
+    "path": "README.md",
+    "prior_credit": "Erdős credits Ian Richards as co-proposer. Their 1977 paper states the density conjecture with slightly different endpoints and records the positive lower density result in Question 3.",
+    "revision": "9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
+    "sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445"
+  },
+  "source_digest": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
+  "sources": {
+    "README.md": {
+      "sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  let Good : ℕ → Prop := fun x =>\n    ∀ y : ℕ, 0 < y → y < x →\n      Nat.primeCounting (x + y) ≤ Nat.primeCounting x + Nat.primeCounting y\n  let goodCount : ℕ → ℕ := fun X =>\n    (@Finset.filter ℕ Good (fun x => Classical.propDecidable (Good x))\n      (Finset.Icc 1 X)).card\n  Filter.Tendsto (fun X : ℕ => (goodCount X : ℝ) / (X : ℝ)) Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec"
+  },
+  "target_id": "proposition"
+}

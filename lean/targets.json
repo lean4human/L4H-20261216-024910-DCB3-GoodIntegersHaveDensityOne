@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec",
-      "source": {
-        "revision": "9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
-        "path": "README.md",
-        "sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
-        "authors": [
-          "Paul Erdős",
-          "Ian Richards"
-        ],
-        "locator": "Erdős 1985, section 6, printed page 81 (PDF page 8), the good-integer paragraph after equation (17).",
-        "prior_credit": "Erdős credits Ian Richards as co-proposer. Their 1977 paper states the density conjecture with slightly different endpoints and records the positive lower density result in Question 3."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\pi(n)$ be the number of primes at most $n$. A positive integer $x$ is **good** if, for every positive integer $y<x$,\n$$\\pi(x+y)\\leq \\pi(x)+\\pi(y).$$\nLet $G(X)$ be the number of good integers in $\\{1,\\ldots,X\\}$. Erdős and Richards established that the good integers have positive lower natural density. Do they have natural density one? Prove or disprove\n$$\\lim_{X\\to\\infty}\\frac{G(X)}{X}=1.$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与理查兹的好整数密度猜想",
           "value": "先对每个起点核对全部更小正整数上的素数计数不等式，再取满足全部不等式的起点的自然密度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=1 自动通过。x=4 仅在 y=1 失败。y=x 始终排除，且 X 本身作为候选起点纳入计数区间。",
+        "correspondence": {
+          "conclusion": "目标是 G(X)/X→1。其否定等价于存在 ε>0，使任意阈值之后都有某个截点，其坏起点比例至少为 ε。",
+          "correspondence": "逐个 x 展开 Good 得到原式的全部测试，再展开 Icc、filter 和 card 得 G(X)。比较正整数尾部的实数商，得到原刊密度断言的两个方向。",
+          "definitions": "Good 固定一个起点后检查所有更小正整数 y。goodCount 对从 1 到 X 的闭初段筛选 Good 并求基数，π 则计入素数上端点。",
+          "hypotheses": "测试使用正整数 x、y，且 1≤y<x。极限的正整数截点由 ℕ 上 atTop 的正整数尾部体现，除法在 ℝ 中进行。",
+          "reviewer": "site-review-1p1Nl_beAlOM5hzDSl0d_i-Hs2JcKYQvgeWGOhll0IM",
+          "scope": "本次范围为第 81 页的 Erdős–Richards 密度命题和同期部分结果的表述。坏数对占比、双参数共同门槛及坏 y 的个数或最大值各有自己的量词。",
+          "source_statement": "1985 年 §6 印刷第 81 页（PDF 第 8 页）式（17）后的段落给出 good 的逐点定义，随后陈述密度为一并报告已证明的正下密度。扫描页中的公式为 π(x+y)≤π(x)+π(y)。"
+        },
+        "dependencies": "对应关系用含端点的 Mathlib 素数计数、有限集合筛选基数和自然数的实数值极限。固定原刊给出作者和正下密度背景，Lean 类型承载猜想本身。",
+        "domains": "在 ℕ 中，0<y 恰为 1≤y，x 的正性来自 Finset.Icc 1 X。X=0 仅属于可去掉的有限前缀。分子和分母均先转入 ℝ。",
+        "evidence": {
+          "audit_sha256": "253337852d48fe54d4c6f6e843204f7ce9a1ef97a985df64dc1b3561495ac399",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33f9aeac3d27b91f1d4a0a6b00188080c4ba263d36f786794f6f4a2f005acb09"
+        },
+        "nonvacuity": "以 x=3 与 x=4 对照可见 Good 的真值因输入而异。以偶数的自然密度 1/2 为例可见正下密度与自然密度为一有严格差距。",
+        "preparer": "site-publication-9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
+        "reviewer": "site-review-1p1Nl_beAlOM5hzDSl0d_i-Hs2JcKYQvgeWGOhll0IM",
+        "source_sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
+        "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ian Richards"
+        ],
+        "locator": "Erdős 1985, section 6, printed page 81 (PDF page 8), the good-integer paragraph after equation (17).",
+        "path": "README.md",
+        "prior_credit": "Erdős credits Ian Richards as co-proposer. Their 1977 paper states the density conjecture with slightly different endpoints and records the positive lower density result in Question 3.",
+        "revision": "9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
+        "sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445"
+      },
+      "state": "ready",
+      "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec"
     }
   }
 }
