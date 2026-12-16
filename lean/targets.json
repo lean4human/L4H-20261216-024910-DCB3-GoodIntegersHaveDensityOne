@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "afd2a200e04d1a1e315cc5715425a303390fae159beb927be1d0cd7aae40a8ec",
       "source": {
-        "revision": "2c4cbf455762a6cabe7633d31dd8ec81e993a2d3",
+        "revision": "9c744ae9aad3345a55f5c6b0fcf7bfa4bae970c8",
         "path": "README.md",
-        "sha256": "d1be02561886cda9c0caa244bac8b91ed47e251a26920ab43566710a365b97f5",
+        "sha256": "8aa21a069759a2569cf1f1299aae1b2aaf0e3c6f1f64f66f36fa17491696b445",
         "authors": [
           "Paul Erdős",
           "Ian Richards"
